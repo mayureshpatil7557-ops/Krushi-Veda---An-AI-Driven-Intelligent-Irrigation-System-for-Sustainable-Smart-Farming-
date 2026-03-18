@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Activity Logs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <div class="title">📜 Activity Logs</div>
+          <div class="subtitle">Live system events</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="clearLogs()">Clear Logs</button>
+        <button class="btn" onclick="window.close()">Close</button>
+      </div>
+    </header>
+
+    <!-- LOG LIST -->
+    <main>
+      <div class="card logs">
+        <ul id="log" class="log-list" aria-live="polite"></ul>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ✅ JAVASCRIPT MUST BE INSIDE SCRIPT TAG -->
+  <script>
+    const logEl = document.getElementById("log");
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("activity_log") || "[]");
+      logEl.innerHTML = "";
+
+      logs.forEach(line => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        logEl.appendChild(li);
+      });
+    }
+
+    function clearLogs() {
+      if (confirm("Clear all activity logs?")) {
+        localStorage.removeItem("activity_log");
+        renderLogs();
+      }
+    }
+
+    // Initial render
+    renderLogs();
+
+    // Refresh every second
+    setInterval(renderLogs, 1000);
+
+    // Update if another tab writes logs
+    window.addEventListener("storage", renderLogs);
+  </script>
+</body>
+</html>

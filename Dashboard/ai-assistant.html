@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Farming Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Fonts (same premium family) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #faf8f5;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .assistant-container {
+      width: 100%;
+      max-width: 900px;
+      height: 90vh;
+      background: #ffffff;
+      border: 1px solid #e5ddd1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .assistant-header {
+      padding: 24px 30px;
+      border-bottom: 1px solid #e5ddd1;
+    }
+
+    .assistant-header h2 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #2a2a2a;
+    }
+
+    .assistant-header p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #6a5a4a;
+    }
+
+    /* Chat Window */
+    .chat-window {
+      flex: 1;
+      padding: 25px 30px;
+      overflow-y: auto;
+      background: #faf8f5;
+    }
+
+    .message {
+      max-width: 75%;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      line-height: 1.6;
+      font-size: 14px;
+      border-radius: 12px;
+      word-wrap: break-word;
+    }
+
+    .user {
+      margin-left: auto;
+      background: #2a2a2a;
+      color: #ffffff;
+      border-bottom-right-radius: 2px;
+    }
+
+    .assistant {
+      margin-right: auto;
+      background: #ffffff;
+      border: 1px solid #e5ddd1;
+      color: #2a2a2a;
+      border-bottom-left-radius: 2px;
+    }
+
+    /* Typing Indicator */
+    .typing {
+      font-size: 13px;
+      color: #888;
+      padding: 8px 30px;
+      display: none;
+    }
+
+    /* Input */
+    .chat-input {
+      display: flex;
+      padding: 20px;
+      border-top: 1px solid #e5ddd1;
+      background: #ffffff;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 14px 16px;
+      font-size: 14px;
+      border: 1px solid #d6ccc0;
+      outline: none;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .chat-input button {
+      margin-left: 12px;
+      padding: 0 26px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      background: #2a2a2a;
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    .chat-input button:hover {
+      background: #000;
+    }
+
+    /* Scrollbar (clean) */
+    .chat-window::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-window::-webkit-scrollbar-thumb {
+      background: #d4a574;
+      border-radius: 10px;
+    }
+    .message {
+  white-space: pre-wrap;   /* 🔥 THIS IS THE KEY */
+  line-height: 1.6;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="assistant-container">
+
+    <!-- Header -->
+    <div class="assistant-header">
+      <h2>AI Farming Assistant</h2>
+      <p>Soil quality • Crop recommendation • Fertilizer • Disease guidance</p>
+    </div>
+
+    <!-- Chat -->
+    <div id="chatWindow" class="chat-window">
+      <div class="message assistant">
+        Hello 👋<br>
+        I am your AI Farming Assistant.<br><br>
+        You can ask me about:
+        <ul>
+          <li>Soil quality & health</li>
+          <li>Best crops for your land</li>
+          <li>Fertilizer recommendations</li>
+          <li>Crop diseases & prevention</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Typing -->
+    <div id="typingIndicator" class="typing">
+      Assistant is thinking…
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input">
+      <input id="userInput" type="text" placeholder="Ask your question here…" />
+      <button id="sendBtn">Send</button>
+    </div>
+
+  </div>
+<script src="ai-assistant.js"></script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Intelligence Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+           margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #06b7c4 0%, #4ab1e8 100%);
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: white;
+
+            /* Background logo */
+            background-image: url("assets/green-guardians-bg.png");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 420px auto;
+
+            position: relative;
+        }
+
+       
+
+        .hero-section h1 {
+            font-size: 48px;
+            margin: 0 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-section p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .modules-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .module-card.completed::before {
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transform: scaleX(1);
+        }
+
+        .module-card.in-progress::before {
+            background: linear-gradient(90deg, #FF9800, #FF5722);
+        }
+
+        .module-card.locked::before {
+            background: linear-gradient(90deg, #9E9E9E, #757575);
+        }
+
+        .module-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .module-card h3 {
+            font-size: 24px;
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+
+        .module-card p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .status-badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.in-progress {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.locked {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: #667eea;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .feature-list {
+            text-align: left;
+            margin-top: 15px;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 5px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .feature-list li::before {
+            content: "✓ ";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 25px;
+            padding: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .language-switcher button {
+            background: transparent;
+            border: 2px solid transparent;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher button:hover {
+            background: #f0f0f0;
+        }
+
+        .language-switcher button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .modules-container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .language-switcher {
+                top: 80px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-button" data-translate="backButton">⬅ Back to Home</a>
+
+    <div class="language-switcher">
+        <button onclick="changeLanguage('en')" class="active" id="lang-en">English</button>
+        <button onclick="changeLanguage('mr')" id="lang-mr">मराठी</button>
+        <button onclick="changeLanguage('hi')" id="lang-hi">हिंदी</button>
+    </div>
+
+    <div class="hero-section">
+        <h1 data-translate="title">🌾 Krushi-Veda</h1>
+        <p data-translate="subtitle">Advanced AI-Powered Agricultural Solutions</p>
+    </div>
+
+    <div class="modules-container">
+
+        <!-- MODULE 1: Soil Quality + Crop Recommendations -->
+        <div class="module-card completed" onclick="window.location.href='crop-recommendations.html'">
+            <span class="module-icon">🧪</span>
+            <h3 data-translate="module1Title">Soil Quality Analysis</h3>
+            <p data-translate="module1Desc">Get comprehensive soil health score and top 5 crop recommendations based on your land</p>
+            <ul class="feature-list">
+                <li data-translate="module1Feature1">Soil NPK Analysis</li>
+                <li data-translate="module1Feature2">pH Level Check</li>
+                <li data-translate="module1Feature3">Top 5 Crop Matches</li>
+                <li data-translate="module1Feature4">Season Recommendations</li>
+            </ul>
+            <span class="status-badge completed" data-translate="statusActive">✓ Active</span>
+        </div>
+
+        <!-- MODULE 2: Fertilizer Recommender -->
+        <div class="module-card in-progress" onclick="window.location.href='fertilizer-recommender.html'">
+            <span class="module-icon">🧬</span>
+            <h3 data-translate="module2Title">Fertilizer Recommender</h3>
+            <p data-translate="module2Desc">Get personalized fertilizer recommendations with exact quantities for your crop and soil</p>
+            <ul class="feature-list">
+                <li data-translate="module2Feature1">NPK-Based Suggestions</li>
+                <li data-translate="module2Feature2">Dosage Calculator</li>
+                <li data-translate="module2Feature3">Cost Estimation</li>
+                <li data-translate="module2Feature4">Application Schedule</li>
+            </ul>
+            <span class="status-badge in-progress" data-translate="statusActive">✓ Active</span>
+        </div>
+
+        <!-- MODULE 3: Crop Management Guide -->
+        <a href="crop-management-guide.html" class="module-card completed">
+            <span class="module-icon">📚</span>
+            <h3 data-translate="module3Title">Crop Management Guide</h3>
+            <p data-translate="module3Desc">Comprehensive farming practices, seasonal calendars, and best practices for major crops</p>
+            <ul class="feature-list">
+                <li data-translate="module3Feature1">Crop-wise Guidelines</li>
+                <li data-translate="module3Feature2">Seasonal Calendar</li>
+                <li data-translate="module3Feature3">Pest Management</li>
+                <li data-translate="module3Feature4">Harvesting Tips</li>
+            </ul>
+            <span class="status-badge completed" data-translate="statusActive">✓ Active</span>
+        </a>
+
+        <!-- MODULE 4: AI Farming Assistant -->
+        <a href="ai-assistant.html" class="module-card completed">
+            <span class="module-icon">🤖</span>
+            <h3 data-translate="module4Title">AI Farming Assistant</h3>
+            <p data-translate="module4Desc">24/7 intelligent chatbot to answer farming questions in Marathi, Hindi, and English</p>
+            <ul class="feature-list">
+                <li data-translate="module4Feature1">Multi-language Support</li>
+                <li data-translate="module4Feature2">Expert Advice</li>
+                <li data-translate="module4Feature3">Instant Responses</li>
+            </ul>
+            <span class="status-badge completed" data-translate="statusActive">✓ Active</span>
+        </a>
+
+    </div>
+
+    <script>
+        const translations = {
+            en: {
+                backButton: "⬅ Back to Home",
+                title: "🌾 Krushi-Veda",
+                subtitle: "Advanced AI-Powered Agricultural Solutions",
+                module1Title: "Soil Quality Analysis",
+                module1Desc: "Get comprehensive soil health score and top 5 crop recommendations based on your land",
+                module1Feature1: "Soil NPK Analysis",
+                module1Feature2: "pH Level Check",
+                module1Feature3: "Top 5 Crop Matches",
+                module1Feature4: "Season Recommendations",
+                module2Title: "Fertilizer Recommender",
+                module2Desc: "Get personalized fertilizer recommendations with exact quantities for your crop and soil",
+                module2Feature1: "NPK-Based Suggestions",
+                module2Feature2: "Dosage Calculator",
+                module2Feature3: "Cost Estimation",
+                module2Feature4: "Application Schedule",
+                module3Title: "Crop Management Guide",
+                module3Desc: "Comprehensive farming practices, seasonal calendars, and best practices for major crops",
+                module3Feature1: "Crop-wise Guidelines",
+                module3Feature2: "Seasonal Calendar",
+                module3Feature3: "Pest Management",
+                module3Feature4: "Harvesting Tips",
+                module4Title: "AI Farming Assistant",
+                module4Desc: "24/7 intelligent chatbot to answer farming questions in Marathi, Hindi, and English",
+                module4Feature1: "Multi-language Support",
+                module4Feature2: "Expert Advice",
+                module4Feature3: "Instant Responses",
+                statusActive: "✓ Active",
+                statusComingSoon: "🔒 Coming Soon"
+            },
+            mr: {
+                backButton: "⬅ मुख्यपृष्ठावर परत",
+                title: "🌾 कृषिवेद ",
+                subtitle: "प्रगत एआय-चालित कृषी उपाय",
+                module1Title: "मृदा गुणवत्ता विश्लेषण",
+                module1Desc: "आपल्या जमिनीच्या आधारे संपूर्ण मृदा आरोग्य स्कोअर आणि शीर्ष 5 पीक शिफारसी मिळवा",
+                module1Feature1: "मृदा NPK विश्लेषण",
+                module1Feature2: "pH पातळी तपासणी",
+                module1Feature3: "शीर्ष 5 पीक जुळणी",
+                module1Feature4: "हंगाम शिफारसी",
+                module2Title: "खत शिफारसकर्ता",
+                module2Desc: "आपल्या पीक आणि मातीसाठी अचूक प्रमाणासह वैयक्तिकृत खत शिफारसी मिळवा",
+                module2Feature1: "NPK-आधारित सूचना",
+                module2Feature2: "डोस कॅल्क्युलेटर",
+                module2Feature3: "खर्च अंदाज",
+                module2Feature4: "वापर वेळापत्रक",
+                module3Title: "पीक व्यवस्थापन मार्गदर्शक",
+                module3Desc: "प्रमुख पिकांसाठी सर्वसमावेशक शेती पद्धती, हंगामी कॅलेंडर आणि सर्वोत्तम पद्धती",
+                module3Feature1: "पीक-निहाय मार्गदर्शक तत्त्वे",
+                module3Feature2: "हंगामी कॅलेंडर",
+                module3Feature3: "कीटक व्यवस्थापन",
+                module3Feature4: "कापणी टिप्स",
+                module4Title: "एआय शेती सहाय्यक",
+                module4Desc: "मराठी, हिंदी आणि इंग्रजीमध्ये शेतीच्या प्रश्नांची उत्तरे देण्यासाठी 24/7 बुद्धिमान चॅटबॉट",
+                module4Feature1: "बहु-भाषा समर्थन",
+                module4Feature2: "तज्ञ सल्ला",
+                module4Feature3: "त्वरित प्रतिसाद",
+                statusActive: "✓ सक्रिय",
+                statusComingSoon: "🔒 लवकरच येत आहे"
+            },
+            hi: {
+                backButton: "⬅ होम पर वापस",
+                title: "🌾 कृषिवेदा",
+                subtitle: "उन्नत एआई-संचालित कृषि समाधान",
+                module1Title: "मिट्टी गुणवत्ता विश्लेषण",
+                module1Desc: "अपनी भूमि के आधार पर व्यापक मिट्टी स्वास्थ्य स्कोर और शीर्ष 5 फसल सिफारिशें प्राप्त करें",
+                module1Feature1: "मिट्टी NPK विश्लेषण",
+                module1Feature2: "pH स्तर जांच",
+                module1Feature3: "शीर्ष 5 फसल मिलान",
+                module1Feature4: "मौसम सिफारिशें",
+                module2Title: "उर्वरक अनुशंसक",
+                module2Desc: "अपनी फसल और मिट्टी के लिए सटीक मात्रा के साथ व्यक्तिगत उर्वरक सिफारिशें प्राप्त करें",
+                module2Feature1: "NPK-आधारित सुझाव",
+                module2Feature2: "खुराक कैलकुलेटर",
+                module2Feature3: "लागत अनुमान",
+                module2Feature4: "आवेदन अनुसूची",
+                module3Title: "फसल प्रबंधन गाइड",
+                module3Desc: "प्रमुख फसलों के लिए व्यापक खेती की प्रथाएं, मौसमी कैलेंडर और सर्वोत्तम प्रथाएं",
+                module3Feature1: "फसल-वार दिशानिर्देश",
+                module3Feature2: "मौसमी कैलेंडर",
+                module3Feature3: "कीट प्रबंधन",
+                module3Feature4: "कटाई सुझाव",
+                module4Title: "एआई खेती सहायक",
+                module4Desc: "मराठी, हिंदी और अंग्रेजी में खेती के सवालों के जवाब देने के लिए 24/7 बुद्धिमान चैटबॉट",
+                module4Feature1: "बहु-भाषा समर्थन",
+                module4Feature2: "विशेषज्ञ सलाह",
+                module4Feature3: "तत्काल प्रतिक्रियाएं",
+                statusActive: "✓ सक्रिय",
+                statusComingSoon: "🔒 जल्द आ रहा है"
+            }
+        };
+
+        let currentLanguage = 'en';
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update active button
+            document.querySelectorAll('.language-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load saved language preference on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
+            changeLanguage(savedLanguage);
+        });
+    </script>
+
+</body>
+</html>

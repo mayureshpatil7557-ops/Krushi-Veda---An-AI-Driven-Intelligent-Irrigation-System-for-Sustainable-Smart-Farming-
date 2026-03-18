@@ -1,0 +1,11 @@
+{
+  "soil_profile": {
+    "ph": 7.4,
+    "nitrogen": "High",
+    "phosphorus": "Medium",
+    "potassium": "High",
+    "soil_type": "Black",
+    "last_tested": "2026-03-18"
+  },
+  "last_updated": "2026-03-18 11:54:05"
+}

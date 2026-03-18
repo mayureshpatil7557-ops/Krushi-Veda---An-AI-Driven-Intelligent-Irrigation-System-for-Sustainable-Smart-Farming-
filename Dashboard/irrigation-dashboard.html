@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Krushi-Veda</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand">
+        <img src="assets/green-guardians.png"
+            alt="Green Guardians Logo"
+            class="logo-img" />
+
+        <div>
+          <div id="appTitle" class="title">🌱 Krushi-Veda</div>
+          <div class="subtitle">High-frequency telemetry · Auto irrigation</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <!-- 🏠 NEW: HOME BUTTON -->
+        <a href="index.html" class="btn" style="text-decoration: none;">🏠 Home</a>
+        
+        <input id="searchInput" class="search" placeholder="Search logs or actions..." />
+        <select id="langSel" class="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
+        <button id="voiceStatusBtn" class="btn">🔊 Voice</button>
+        <button class="btn" onclick="window.open('logs.html', '_blank')">📜 Logs</button>
+      </div>
+    </header>
+
+    <!-- Weather banner -->
+    <div id="weather-banner" class="weather-banner hidden" role="status" aria-live="polite">
+      <strong id="weather-banner-text">Weather alert</strong>
+      <button id="weather-banner-close" class="btn small">Dismiss</button>
+    </div>
+
+    <main class="grid">
+      <section class="panel-left">
+        <div class="card chart-card">
+          <div class="card-head">
+            <h3 id="historyTitle">Soil % (last 200 samples)</h3>
+            <div id="updatedEvery" class="meta">Updating every 1 s</div>
+          </div>
+          <div class="card-body">
+            <canvas id="historyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card quick-kpis">
+          <div class="kpi">
+            <div class="kpi-label" id="lblSoil">Soil</div>
+            <div class="kpi-value" id="soil">-- %</div>
+            <div class="kpi-time" id="soilTime">--</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label" id="lblTemp">Temp</div>
+            <div class="kpi-value" id="temp">-- °C</div>
+            <div class="kpi-time" id="tempTime">--</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label" id="lblHum">Humidity</div>
+            <div class="kpi-value" id="hum">-- %</div>
+            <div class="kpi-time" id="humTime">--</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label" id="lblRain">Rain</div>
+            <div class="kpi-value" id="rain">--</div>
+            <div class="kpi-time" id="rainNote">--</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel-right">
+        <div class="card weather-panel">
+          <h4>Weather (select zone)</h4>
+          <div class="weather-compact">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+              <label for="zoneSelect" style="font-size:13px;color:#555">Zone:</label>
+              <select id="zoneSelect" style="padding:6px 8px;border-radius:6px;"></select>
+              <button id="btn-refresh-weather" class="btn small">Refresh</button>
+            </div>
+            <div id="weather-single" class="zone-card-single">
+              <div class="zrow"><span>Rain (6h):</span> <strong id="w-rain">-</strong> mm</div>
+              <div class="zrow"><span>Rain %:</span> <strong id="w-prob">-</strong>%</div>
+              <div class="zrow"><span>Temp:</span> <strong id="w-temp">-</strong> °C</div>
+              <div class="zrow"><span>Humidity:</span> <strong id="w-hum">-</strong>%</div>
+              <div class="zrow"><small class="muted" id="w-updated">Updated: -</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card controls">
+          <h4>Controls</h4>
+          <div class="control-row">
+            <button id="waterNow" class="btn primary">💧 Water Now</button>
+            <button id="toggleAuto" class="btn">Toggle Auto</button>
+            <button id="fetchNow" class="btn">Fetch</button>
+          </div>
+          <div class="auto" id="autoWaterStatus">Auto-watering: --</div>
+        </div>
+
+        <div class="card ml">
+          <h4 id="lblML">ML Suggestion</h4>
+          <div id="mlSuggestion" class="ml-suggest">--</div>
+          <div id="decisionNote" class="meta small">Model note</div>
+        </div>
+
+        <div class="card endpoints">
+          <h4>Endpoints</h4>
+          <code>/api/latest-data</code>
+          <code>/api/history</code>
+          <code>/api/manual-control</code>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div>Krushi-Veda</div>
+      <div class="muted">Use Chrome/Edge for voice</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

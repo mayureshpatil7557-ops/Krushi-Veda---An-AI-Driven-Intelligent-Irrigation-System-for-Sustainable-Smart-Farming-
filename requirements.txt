@@ -1,0 +1,19 @@
+# Web & API
+flask>=2.3.0
+flask-cors>=4.0.0
+
+# ML & data
+numpy>=1.24.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+
+# AI (Farming Assistant)
+groq>=0.4.0
+
+# Notifications
+twilio>=8.0.0
+
+# HTTP & IoT
+requests>=2.31.0
+paho-mqtt>=2.0.0

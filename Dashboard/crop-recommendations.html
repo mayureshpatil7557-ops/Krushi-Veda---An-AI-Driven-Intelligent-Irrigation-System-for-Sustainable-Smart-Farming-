@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Crop Recommender System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    .main-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      margin: 0 0 20px 0;
+      color: #333;
+      font-size: 24px;
+      border-bottom: 3px solid #4CAF50;
+      padding-bottom: 10px;
+    }
+
+    /* FORM STYLES */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .btn-analyze {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 20px;
+    }
+
+    .btn-analyze:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-analyze:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* RESULTS SECTION */
+    #resultsSection {
+      display: none;
+    }
+
+    .soil-score-box {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .soil-score-box .score {
+      font-size: 48px;
+      font-weight: bold;
+      color: #2e7d32;
+      margin: 10px 0;
+    }
+
+    .soil-score-box .status {
+      font-size: 20px;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .breakdown-item {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .breakdown-item .label {
+      font-weight: 600;
+      color: #555;
+    }
+
+    .breakdown-item .value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    /* CROP TABLE */
+    .crop-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .crop-table thead {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+    }
+
+    .crop-table th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .crop-table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .crop-table tbody tr:hover {
+      background: #f5f5f5;
+    }
+
+    .match-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .match-high {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .match-medium {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .match-low {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .btn-reset {
+      background: #f44336;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .btn-reset:hover {
+      background: #d32f2f;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+
+    .language-switcher {
+      display: flex;
+      gap: 8px;
+      background: white;
+      border-radius: 25px;
+      padding: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .language-switcher button {
+      background: transparent;
+      border: 2px solid transparent;
+      color: #4CAF50;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .language-switcher button:hover {
+      background: #f0f0f0;
+    }
+
+    .language-switcher button.active {
+      background: #4CAF50;
+      color: white;
+      border-color: #4CAF50;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid,
+      .breakdown {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🌾</div>
+        <div>
+          <div class="title" data-translate="pageTitle">Crop Recommender System</div>
+          <div class="subtitle" data-translate="pageSubtitle">Soil quality & crop suitability analysis</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="language-switcher">
+          <button onclick="changeLanguage('en')" class="active" id="lang-en">English</button>
+          <button onclick="changeLanguage('mr')" id="lang-mr">मराठी</button>
+          <button onclick="changeLanguage('hi')" id="lang-hi">हिंदी</button>
+        </div>
+        <a href="index.html" class="btn" style="text-decoration:none;" data-translate="homeBtn">🏠 Home</a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+      <!-- STEP 1: SOIL INPUT FORM -->
+      <div id="inputSection" class="card">
+        <h2 data-translate="step1Title">📝 Step 1: Enter Your Soil Data</h2>
+        
+        <form id="soilForm">
+          <div class="form-grid">
+            
+            <!-- pH -->
+            <div class="form-group">
+              <label for="ph" data-translate="phLabel">Soil pH Level *</label>
+              <input 
+                type="number" 
+                id="ph" 
+                step="0.1" 
+                min="3" 
+                max="10" 
+                required 
+                placeholder="6.8"
+              >
+              <small data-translate="phHint">Ideal: 6.0 - 7.5</small>
+            </div>
+
+            <!-- Soil Type -->
+            <div class="form-group">
+              <label for="soilType" data-translate="soilTypeLabel">Soil Type *</label>
+              <select id="soilType" required>
+                <option value="" data-translate="selectOption">-- Select --</option>
+                <option value="Clay" data-translate="soilClay">Clay</option>
+                <option value="Sandy" data-translate="soilSandy">Sandy</option>
+                <option value="Loam" data-translate="soilLoam">Loam</option>
+                <option value="Black" data-translate="soilBlack">Black Soil</option>
+              </select>
+              <small data-translate="soilTypeHint">Your soil texture</small>
+            </div>
+
+            <!-- Nitrogen -->
+            <div class="form-group">
+              <label for="nitrogen" data-translate="nitrogenLabel">Nitrogen Level *</label>
+              <select id="nitrogen" required>
+                <option value="" data-translate="selectOption">-- Select --</option>
+                <option value="Low" data-translate="levelLow">Low</option>
+                <option value="Medium" data-translate="levelMedium">Medium</option>
+                <option value="High" data-translate="levelHigh">High</option>
+              </select>
+              <small data-translate="nitrogenHint">For leaf growth</small>
+            </div>
+
+            <!-- Phosphorus -->
+            <div class="form-group">
+              <label for="phosphorus" data-translate="phosphorusLabel">Phosphorus Level *</label>
+              <select id="phosphorus" required>
+                <option value="" data-translate="selectOption">-- Select --</option>
+                <option value="Low" data-translate="levelLow">Low</option>
+                <option value="Medium" data-translate="levelMedium">Medium</option>
+                <option value="High" data-translate="levelHigh">High</option>
+              </select>
+              <small data-translate="phosphorusHint">For root development</small>
+            </div>
+
+            <!-- Potassium -->
+            <div class="form-group">
+              <label for="potassium" data-translate="potassiumLabel">Potassium Level *</label>
+              <select id="potassium" required>
+                <option value="" data-translate="selectOption">-- Select --</option>
+                <option value="Low" data-translate="levelLow">Low</option>
+                <option value="Medium" data-translate="levelMedium">Medium</option>
+                <option value="High" data-translate="levelHigh">High</option>
+              </select>
+              <small data-translate="potassiumHint">For disease resistance</small>
+            </div>
+
+            <!-- Test Date -->
+            <div class="form-group">
+              <label for="testDate" data-translate="testDateLabel">Test Date</label>
+              <input type="date" id="testDate" max="">
+              <small data-translate="testDateHint">When was soil tested?</small>
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn-analyze" id="analyzeBtn" data-translate="analyzeBtn">
+            🔍 Analyze & Get Recommendations
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: RESULTS (HIDDEN INITIALLY) -->
+      <div id="resultsSection">
+        
+        <!-- Soil Quality Score -->
+        <div class="card">
+          <h2 data-translate="step2Title">📊 Step 2: Your Soil Quality Score</h2>
+          
+          <div class="soil-score-box">
+            <div class="score" id="soilScore">--</div>
+            <div class="status" id="soilStatus">--</div>
+          </div>
+
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+
+        <!-- Top 5 Crops -->
+        <div class="card">
+          <h2 data-translate="step3Title">🌾 Step 3: Top 5 Recommended Crops</h2>
+          
+          <table class="crop-table">
+            <thead>
+              <tr>
+                <th data-translate="tableRank">Rank</th>
+                <th data-translate="tableCrop">Crop Name</th>
+                <th data-translate="tableMatch">Match Score</th>
+                <th data-translate="tableSeason">Season</th>
+                <th data-translate="tableWater">Water Need</th>
+              </tr>
+            </thead>
+            <tbody id="cropTableBody">
+              <tr><td colspan="5" class="loading" data-translate="noData">No data yet</td></tr>
+            </tbody>
+          </table>
+
+          <button class="btn-reset" onclick="resetForm()" data-translate="resetBtn">
+            🔄 Enter New Soil Data
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div data-translate="footer">© Smart Farm • Crop Intelligence Module</div>
+    </footer>
+
+  </div>
+
+  <script>
+    const translations = {
+      
+      en: {
+        pageTitle: "Crop Recommender System",
+        pageSubtitle: "Soil quality & crop suitability analysis",
+        homeBtn: "🏠 Home",
+        step1Title: "📝 Step 1: Enter Your Soil Data",
+        phLabel: "Soil pH Level *",
+        phHint: "Ideal: 6.0 - 7.5",
+        soilTypeLabel: "Soil Type *",
+        soilTypeHint: "Your soil texture",
+        selectOption: "-- Select --",
+        soilClay: "Clay",
+        soilSandy: "Sandy",
+        soilLoam: "Loam",
+        soilBlack: "Black Soil",
+        nitrogenLabel: "Nitrogen Level *",
+        nitrogenHint: "For leaf growth",
+        phosphorusLabel: "Phosphorus Level *",
+        phosphorusHint: "For root development",
+        potassiumLabel: "Potassium Level *",
+        potassiumHint: "For disease resistance",
+        levelLow: "Low",
+        levelMedium: "Medium",
+        levelHigh: "High",
+        testDateLabel: "Test Date",
+        testDateHint: "When was soil tested?",
+        analyzeBtn: "🔍 Analyze & Get Recommendations",
+        analyzingBtn: "⏳ Analyzing...",
+        step2Title: "📊 Step 2: Your Soil Quality Score",
+        statusLabel: "Status: ",
+        phScore: "🔵 pH Level",
+        nitrogenScore: "🟢 Nitrogen",
+        phosphorusScore: "🟡 Phosphorus",
+        potassiumScore: "🟠 Potassium",
+        step3Title: "🌾 Step 3: Top 5 Recommended Crops",
+        tableRank: "Rank",
+        tableCrop: "Crop Name",
+        tableMatch: "Match Score",
+        tableSeason: "Season",
+        tableWater: "Water Need",
+        noData: "No data yet",
+        noRecommendations: "No recommendations available",
+        resetBtn: "🔄 Enter New Soil Data",
+        footer: "Green Guardians ",
+        errorMessage: "Error: "
+      },
+      mr: {
+        pageTitle: "पीक शिफारस प्रणाली",
+        pageSubtitle: "मृदा गुणवत्ता आणि पीक योग्यता विश्लेषण",
+        homeBtn: "🏠 मुख्यपृष्ठ",
+        step1Title: "📝 पायरी 1: आपला मृदा डेटा प्रविष्ट करा",
+        phLabel: "मृदा pH पातळी *",
+        phHint: "आदर्श: 6.0 - 7.5",
+        soilTypeLabel: "मृदा प्रकार *",
+        soilTypeHint: "आपल्या मातीचा पोत",
+        selectOption: "-- निवडा --",
+        soilClay: "चिकणमाती",
+        soilSandy: "वालुकामय",
+        soilLoam: "दुमट",
+        soilBlack: "काळी माती",
+        nitrogenLabel: "नायट्रोजन पातळी *",
+        nitrogenHint: "पानांच्या वाढीसाठी",
+        phosphorusLabel: "फॉस्फरस पातळी *",
+        phosphorusHint: "मूळ विकासासाठी",
+        potassiumLabel: "पोटॅशियम पातळी *",
+        potassiumHint: "रोग प्रतिकारासाठी",
+        levelLow: "कमी",
+        levelMedium: "मध्यम",
+        levelHigh: "जास्त",
+        testDateLabel: "चाचणी तारीख",
+        testDateHint: "माती कधी तपासली गेली?",
+        analyzeBtn: "🔍 विश्लेषण करा आणि शिफारसी मिळवा",
+        analyzingBtn: "⏳ विश्लेषण करत आहे...",
+        step2Title: "📊 पायरी 2: आपला मृदा गुणवत्ता स्कोअर",
+        statusLabel: "स्थिती: ",
+        phScore: "🔵 pH पातळी",
+        nitrogenScore: "🟢 नायट्रोजन",
+        phosphorusScore: "🟡 फॉस्फरस",
+        potassiumScore: "🟠 पोटॅशियम",
+        step3Title: "🌾 पायरी 3: शीर्ष 5 शिफारस केलेली पिके",
+        tableRank: "क्रमांक",
+        tableCrop: "पीक नाव",
+        tableMatch: "जुळणी स्कोअर",
+        tableSeason: "हंगाम",
+        tableWater: "पाण्याची गरज",
+        noData: "अद्याप डेटा नाही",
+        noRecommendations: "कोणत्याही शिफारसी उपलब्ध नाहीत",
+        resetBtn: "🔄 नवीन मृदा डेटा प्रविष्ट करा",
+        footer: "ग्रीन गार्डियन्स ",
+        errorMessage: "त्रुटी: "
+      },
+      hi: {
+        pageTitle: "फसल सिफारिश प्रणाली",
+        pageSubtitle: "मिट्टी गुणवत्ता और फसल उपयुक्तता विश्लेषण",
+        homeBtn: "🏠 होम",
+        step1Title: "📝 चरण 1: अपना मिट्टी डेटा दर्ज करें",
+        phLabel: "मिट्टी pH स्तर *",
+        phHint: "आदर्श: 6.0 - 7.5",
+        soilTypeLabel: "मिट्टी का प्रकार *",
+        soilTypeHint: "आपकी मिट्टी की बनावट",
+        selectOption: "-- चुनें --",
+        soilClay: "मिट्टी",
+        soilSandy: "रेतीली",
+        soilLoam: "दोमट",
+        soilBlack: "काली मिट्टी",
+        nitrogenLabel: "नाइट्रोजन स्तर *",
+        nitrogenHint: "पत्ती वृद्धि के लिए",
+        phosphorusLabel: "फास्फोरस स्तर *",
+        phosphorusHint: "जड़ विकास के लिए",
+        potassiumLabel: "पोटेशियम स्तर *",
+        potassiumHint: "रोग प्रतिरोध के लिए",
+        levelLow: "कम",
+        levelMedium: "मध्यम",
+        levelHigh: "उच्च",
+        testDateLabel: "परीक्षण तिथि",
+        testDateHint: "मिट्टी कब परीक्षण की गई?",
+        analyzeBtn: "🔍 विश्लेषण करें और सिफारिशें प्राप्त करें",
+        analyzingBtn: "⏳ विश्लेषण हो रहा है...",
+        step2Title: "📊 चरण 2: आपका मिट्टी गुणवत्ता स्कोर",
+        statusLabel: "स्थिति: ",
+        phScore: "🔵 pH स्तर",
+        nitrogenScore: "🟢 नाइट्रोजन",
+        phosphorusScore: "🟡 फास्फोरस",
+        potassiumScore: "🟠 पोटेशियम",
+        step3Title: "🌾 चरण 3: शीर्ष 5 अनुशंसित फसलें",
+        tableRank: "रैंक",
+        tableCrop: "फसल का नाम",
+        tableMatch: "मिलान स्कोर",
+        tableSeason: "मौसम",
+        tableWater: "पानी की जरूरत",
+        noData: "अभी तक कोई डेटा नहीं",
+        noRecommendations: "कोई सिफारिश उपलब्ध नहीं",
+        resetBtn: "🔄 नया मिट्टी डेटा दर्ज करें",
+        footer: "हरित संरक्षक",
+        errorMessage: "त्रुटि: "
+      }
+    };
+
+    let currentLanguage = 'en';
+
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      
+      // Update active button
+      document.querySelectorAll('.language-switcher button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.getElementById('lang-' + lang).classList.add('active');
+      
+      // Update all translatable elements
+      document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[lang][key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'BUTTON') {
+            // For buttons and inputs, check if it's a special case
+            if (key === 'analyzeBtn' && element.disabled) {
+              element.textContent = translations[lang].analyzingBtn;
+            } else {
+              element.textContent = translations[lang][key];
+            }
+          } else {
+            element.textContent = translations[lang][key];
+          }
+        }
+      });
+
+      // Save language preference
+      localStorage.setItem('preferredLanguage', lang);
+    }
+
+    // Set max date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('testDate').max = today;
+    document.getElementById('testDate').value = today;
+
+    // Form submission
+    document.getElementById('soilForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const btn = document.getElementById('analyzeBtn');
+      btn.disabled = true;
+      btn.textContent = translations[currentLanguage].analyzingBtn;
+      
+      // Collect form data
+      const formData = {
+        soil_profile: {
+          ph: parseFloat(document.getElementById('ph').value),
+          nitrogen: document.getElementById('nitrogen').value,
+          phosphorus: document.getElementById('phosphorus').value,
+          potassium: document.getElementById('potassium').value,
+          soil_type: document.getElementById('soilType').value,
+          last_tested: document.getElementById('testDate').value
+        }
+      };
+      
+      try {
+        // Save soil data
+        const saveResponse = await fetch('/api/soil-data', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        
+        if (!saveResponse.ok) throw new Error('Failed to save data');
+        
+        // Fetch soil quality
+        const qualityResponse = await fetch('/api/soil-quality');
+        const qualityData = await qualityResponse.json();
+        
+        // Fetch crop recommendations
+        const cropResponse = await fetch('/api/crop-recommendations');
+        const cropData = await cropResponse.json();
+        
+        // Display results
+        displayResults(qualityData, cropData);
+        
+        // Show results section
+        document.getElementById('resultsSection').style.display = 'block';
+        
+        // Scroll to results
+        document.getElementById('resultsSection').scrollIntoView({ 
+          behavior: 'smooth' 
+        });
+        
+      } catch (error) {
+        alert(translations[currentLanguage].errorMessage + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = translations[currentLanguage].analyzeBtn;
+      }
+    });
+
+    function displayResults(qualityData, cropData) {
+      // Display soil quality
+      const quality = qualityData.data || qualityData;
+      document.getElementById('soilScore').textContent = quality.overall_score + '/100';
+      document.getElementById('soilStatus').textContent = translations[currentLanguage].statusLabel + quality.status;
+      
+      // Display breakdown
+      const breakdown = document.getElementById('breakdown');
+      breakdown.innerHTML = `
+        <div class="breakdown-item">
+          <span class="label">${translations[currentLanguage].phScore}</span>
+          <span class="value">${quality.breakdown.ph_score}/100</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="label">${translations[currentLanguage].nitrogenScore}</span>
+          <span class="value">${quality.breakdown.nitrogen_score}/100</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="label">${translations[currentLanguage].phosphorusScore}</span>
+          <span class="value">${quality.breakdown.phosphorus_score}/100</span>
+        </div>
+        <div class="breakdown-item">
+          <span class="label">${translations[currentLanguage].potassiumScore}</span>
+          <span class="value">${quality.breakdown.potassium_score}/100</span>
+        </div>
+      `;
+      
+      // Display crops
+      const crops = cropData.data || cropData.recommendations || [];
+      const tbody = document.getElementById('cropTableBody');
+      tbody.innerHTML = '';
+      
+      if (crops.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">${translations[currentLanguage].noRecommendations}</td></tr>`;
+        return;
+      }
+      
+      crops.forEach((crop, idx) => {
+        const matchClass = 
+          crop.match_percentage >= 80 ? 'match-high' :
+          crop.match_percentage >= 60 ? 'match-medium' : 'match-low';
+        
+        const row = `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td><strong>${crop.crop}</strong></td>
+            <td><span class="match-badge ${matchClass}">${crop.match_percentage}%</span></td>
+            <td>${crop.season}</td>
+            <td>${crop.water_need}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function resetForm() {
+      document.getElementById('soilForm').reset();
+      document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('resultsSection').style.display = 'none';
+      document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Load saved language preference on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
+      changeLanguage(savedLanguage);
+    });
+  </script>
+
+</body>
+</html>

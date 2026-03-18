@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Enter Soil Test Data</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Main Dashboard Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <style>
+    .form-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      color: #666;
+      font-size: 12px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-submit:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .btn-view {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2196F3;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+
+    .btn-view:hover {
+      background: #0b7dda;
+    }
+
+    .info-box {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 25px;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .info-box h4 {
+      margin: 0 0 10px 0;
+      color: #2e7d32;
+    }
+
+    .info-box p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <div class="title">🧪 Enter Soil Test Data</div>
+          <div class="subtitle">Input your soil laboratory test results</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a href="index.html" class="btn" style="text-decoration:none; margin-right: 10px;">🏠 Home</a>
+        <a href="crop-recommendations.html" class="btn" style="text-decoration:none;">🌾 View Recommendations</a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="form-container">
+        
+        <!-- Info Box -->
+        <div class="info-box">
+          <h4>📋 About Soil Testing</h4>
+          <p>Enter your soil laboratory test results below. These values help determine the best crops for your land.</p>
+          <p><strong>Tip:</strong> If you don't have test results, you can get them from your local agricultural office.</p>
+        </div>
+
+        <!-- Message Display -->
+        <div id="messageBox" class="message"></div>
+
+        <!-- Soil Data Form -->
+        <form id="soilForm">
+          
+          <!-- pH -->
+          <div class="form-group">
+            <label for="ph">Soil pH Level *</label>
+            <input 
+              type="number" 
+              id="ph" 
+              name="ph" 
+              step="0.1" 
+              min="3" 
+              max="10" 
+              required 
+              placeholder="e.g., 6.8"
+            >
+            <small>Normal range: 5.5 - 8.0 (Ideal: 6.0 - 7.5)</small>
+          </div>
+
+          <!-- Nitrogen -->
+          <div class="form-group">
+            <label for="nitrogen">Nitrogen Level *</label>
+            <select id="nitrogen" name="nitrogen" required>
+              <option value="">-- Select Level --</option>
+              <option value="Low">Low (Needs fertilizer)</option>
+              <option value="Medium">Medium (Adequate)</option>
+              <option value="High">High (Excellent)</option>
+            </select>
+            <small>Nitrogen is essential for leaf growth</small>
+          </div>
+
+          <!-- Phosphorus -->
+          <div class="form-group">
+            <label for="phosphorus">Phosphorus Level *</label>
+            <select id="phosphorus" name="phosphorus" required>
+              <option value="">-- Select Level --</option>
+              <option value="Low">Low (Needs fertilizer)</option>
+              <option value="Medium">Medium (Adequate)</option>
+              <option value="High">High (Excellent)</option>
+            </select>
+            <small>Phosphorus promotes root development and flowering</small>
+          </div>
+
+          <!-- Potassium -->
+          <div class="form-group">
+            <label for="potassium">Potassium Level *</label>
+            <select id="potassium" name="potassium" required>
+              <option value="">-- Select Level --</option>
+              <option value="Low">Low (Needs fertilizer)</option>
+              <option value="Medium">Medium (Adequate)</option>
+              <option value="High">High (Excellent)</option>
+            </select>
+            <small>Potassium improves plant disease resistance</small>
+          </div>
+
+          <!-- Soil Type -->
+          <div class="form-group">
+            <label for="soilType">Soil Type *</label>
+            <select id="soilType" name="soilType" required>
+              <option value="">-- Select Type --</option>
+              <option value="Clay">Clay (Heavy, water-retaining)</option>
+              <option value="Sandy">Sandy (Light, well-draining)</option>
+              <option value="Loam">Loam (Balanced, ideal)</option>
+              <option value="Black">Black Soil (Rich in minerals)</option>
+            </select>
+            <small>Your soil texture and composition</small>
+          </div>
+
+          <!-- Test Date -->
+          <div class="form-group">
+            <label for="testDate">Test Date</label>
+            <input 
+              type="date" 
+              id="testDate" 
+              name="testDate"
+              max=""
+            >
+            <small>When was this soil test conducted?</small>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="submitBtn">
+            💾 Save & Get Recommendations
+          </button>
+
+        </form>
+
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div>© Smart Farm • Soil Analysis Module</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Set max date to today
+    document.getElementById('testDate').max = new Date().toISOString().split('T')[0];
+    
+    // Set default to today
+    document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+
+    // Form submission
+    document.getElementById('soilForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const messageBox = document.getElementById('messageBox');
+      
+      // Disable button
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Saving...';
+      
+      // Get form data
+      const formData = {
+        soil_profile: {
+          ph: parseFloat(document.getElementById('ph').value),
+          nitrogen: document.getElementById('nitrogen').value,
+          phosphorus: document.getElementById('phosphorus').value,
+          potassium: document.getElementById('potassium').value,
+          soil_type: document.getElementById('soilType').value,
+          last_tested: document.getElementById('testDate').value
+        }
+      };
+      
+      try {
+        // Send to backend
+        const response = await fetch('/api/soil-data', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok && result.status === 'success') {
+          // Success
+          messageBox.className = 'message success';
+          messageBox.innerHTML = `
+            ✅ <strong>Success!</strong> Your soil data has been saved.
+            <br>
+            <a href="crop-recommendations.html" class="btn-view">
+              View Crop Recommendations →
+            </a>
+          `;
+          
+          // Scroll to message
+          messageBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          
+          // Reset form after 2 seconds
+          setTimeout(() => {
+            document.getElementById('soilForm').reset();
+            document.getElementById('testDate').value = new Date().toISOString().split('T')[0];
+          }, 2000);
+          
+        } else {
+          // Error
+          messageBox.className = 'message error';
+          messageBox.textContent = `❌ Error: ${result.message || 'Failed to save data'}`;
+        }
+        
+      } catch (error) {
+        console.error('Error:', error);
+        messageBox.className = 'message error';
+        messageBox.textContent = '❌ Error: Could not connect to server';
+      } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.textContent = '💾 Save & Get Recommendations';
+      }
+    });
+  </script>
+
+</body>
+</html>

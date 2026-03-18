@@ -1,0 +1,293 @@
+/* ============================================================
+   SMART FARM DASHBOARD — CLEAN WHITE THEME + RESTORED LOG STYLE
+   ============================================================ */
+
+/* COLOR TOKENS */
+:root{
+  --bg-light: #ffffff;
+  --bg-blush: #ffffff;
+  --bg-rose: #ffffff;
+
+  --card: #ffffff;
+  --muted: #7a6b74;
+
+  /* BUTTON COLORS (NOT PINK) */
+  --btn-soft: #eef5ff;               /* soft blue-grey */
+  --btn-soft-hover: #f7faff;         /* white-blue hover */
+  --btn-border: #d0e3ff;
+
+  --btn-primary-1: #3a8df5;          /* modern blue gradient start */
+  --btn-primary-2: #004bb7;          /* deep premium blue */
+
+  --text: #4d2333;
+  --shadow: 0 10px 26px rgba(0,0,0,0.06);
+  --radius: 12px;
+}
+
+/* GLOBAL */
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family:"Inter",system-ui;
+
+  background: #ffffff;          /* clean white background */
+  color:var(--text);
+  padding:22px;
+}
+
+/* LAYOUT */
+.container{max-width:1200px;margin:auto}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.brand{display:flex;gap:14px;align-items:center}
+
+.logo{
+  background: linear-gradient(90deg, #ff8bbb, #d63384);
+  color:white;
+  font-weight:700;
+  padding:10px 14px;
+  border-radius:10px;
+  box-shadow:0 8px 20px rgba(214,51,132,0.28);
+}
+
+.title{font-weight:700}
+.subtitle{font-size:13px;color:var(--muted)}
+
+.actions{display:flex;align-items:center;gap:10px}
+
+.search{
+  padding:8px 12px;
+  border-radius:999px;
+  border:0;
+  background:white;
+  box-shadow:var(--shadow);
+  min-width:220px;
+}
+
+.lang{
+  padding:8px;
+  border-radius:8px;
+  border:1px solid #f2c8da;
+  background:white;
+}
+
+/* BUTTONS (white theme, no pink) */
+.btn{
+  padding:8px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  background: var(--btn-soft);
+  border:1px solid var(--btn-border);
+  color:#103458;                    /* navy blue text */
+  font-weight:600;
+  transition:0.2s ease;
+}
+
+.btn:hover{
+  background: var(--btn-soft-hover);
+  border-color:#bcd7ff;
+  transform:translateY(-1px);
+}
+
+.btn.primary{
+  background: linear-gradient(90deg, var(--btn-primary-1), var(--btn-primary-2));
+  color:white;
+  box-shadow:0 12px 28px rgba(0,75,183,0.35);
+}
+
+.btn.primary:hover{
+  background: linear-gradient(90deg, var(--btn-primary-2), var(--btn-primary-1));
+  transform:translateY(-2px);
+}
+
+.btn.small{
+  padding:4px 8px;
+  font-size:12px;
+  border-radius:6px;
+}
+
+/* WEATHER BANNER */
+.weather-banner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#f0f7ff;
+  border:1px solid #d0e3ff;
+  padding:10px 14px;
+  border-radius:8px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+
+.weather-banner.hidden{
+  display:none;
+}
+
+.weather-banner strong{
+  color:#0b3b75;
+  font-weight:700;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:18px;
+}
+
+.panel-left{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.panel-right{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* CARDS */
+.card{
+  background:white;
+  padding:14px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+/* CHART */
+.chart-card .card-body{height:360px}
+#historyChart{width:100%!important;height:100%!important}
+
+/* KPI GRID */
+.quick-kpis{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.kpi{
+  padding:10px;
+  border-radius:10px;
+  background: linear-gradient(180deg,#ffffff,#fff0f7);
+  border:1px solid #f3c3d3;
+}
+
+.kpi-label{font-size:13px;color:var(--muted);font-weight:600}
+.kpi-value{font-size:20px;font-weight:800;margin-top:6px;color:#8a1451}
+.kpi-time{font-size:12px;color:var(--muted)}
+
+.kpi:hover{
+  transform:translateY(-2px);
+  transition:0.15s ease;
+}
+
+/* WEATHER — SINGLE ZONE */
+.weather-panel{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.weather-compact{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.zone-card-single{
+  background:#fbfbfb;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.05);
+}
+
+.zone-card-single .zrow{
+  display:flex;
+  justify-content:space-between;
+  margin:6px 0;
+  font-size:14px;
+}
+
+/* LOGS — RESTORED CLEAN STYLE */
+.logs h4{
+  margin-bottom:8px;
+}
+
+.log-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  max-height:220px;
+  overflow:auto;
+  border-radius:8px;
+}
+
+.log-list li{
+  padding:8px 10px;
+  font-size:13px;
+  color:#333;                   /* restored darker text */
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  background:white;
+}
+
+.log-list li:last-child{
+  border-bottom:none;
+}
+
+/* ENDPOINT BLOCK */
+.endpoints code{
+  display:block;
+  background:#f8f8f8;
+  padding:6px;
+  border-radius:6px;
+  margin-top:6px;
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+.footer{
+  display:flex;
+  justify-content:space-between;
+  margin-top:18px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  .quick-kpis{grid-template-columns:repeat(2,1fr)}
+  .chart-card .card-body{height:260px}
+}
+
+@media(max-width:600px){
+  body{padding:12px}
+  .quick-kpis{grid-template-columns:1fr}
+  .chart-card .card-body{height:200px}
+}
+/* ================================
+   BRAND LOGO (IMAGE VERSION)
+   ================================ */
+
+.logo-img{
+  height:44px;          /* matches topbar height */
+  width:auto;
+  object-fit:contain;
+  display:block;
+}

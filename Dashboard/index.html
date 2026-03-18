@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Farm Management System</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #e8f5e9 0%, #fff9e6 50%, #fce4ec 100%);
+    }
+
+    .landing-container {
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Organic Blob Decorations */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.3;
+      z-index: 0;
+      animation: float-blob 20s ease-in-out infinite;
+    }
+
+    .blob1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #a5d6a7 0%, transparent 70%);
+      top: -100px;
+      left: -100px;
+      animation-delay: 0s;
+    }
+
+    .blob2 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #fff59d 0%, transparent 70%);
+      bottom: -80px;
+      right: -80px;
+      animation-delay: 5s;
+    }
+
+    .blob3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #f48fb1 0%, transparent 70%);
+      top: 50%;
+      right: 10%;
+      animation-delay: 10s;
+    }
+
+    @keyframes float-blob {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.9); }
+    }
+
+    /* Content Wrapper */
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 35px 70px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .status-badge {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 2px solid #a5d6a7;
+      color: #2e7d32;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 32px rgba(76, 175, 80, 0.15);
+    }
+
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+      border-radius: 50%;
+      animation: pulse-soft 3s infinite;
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
+    }
+
+    .lang-selector select {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      color: #5d4037;
+      border: 2px solid #ffcc80;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      transition: all 0.4s ease;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 32px rgba(255, 152, 0, 0.1);
+    }
+
+    .lang-selector select:hover {
+      border-color: #ff9800;
+      box-shadow: 0 12px 40px rgba(255, 152, 0, 0.2);
+    }
+
+    .lang-selector select option {
+      background: white;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      max-width: 1000px;
+      margin: 80px auto 100px;
+      text-align: center;
+      padding: 0 50px;
+    }
+
+    .hero-icon {
+      font-size: 80px;
+      margin-bottom: 30px;
+      display: inline-block;
+      animation: bounce-gentle 3s ease-in-out infinite;
+    }
+
+    @keyframes bounce-gentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .landing-title {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #4caf50 0%, #ff9800 50%, #f06292 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 30px;
+      letter-spacing: -2px;
+      animation: fadeInScale 1s ease;
+    }
+
+    .landing-subtitle {
+      font-size: 26px;
+      font-weight: 400;
+      color: #6d4c41;
+      line-height: 1.6;
+      animation: fadeInScale 1s ease 0.2s both;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Decorative Leaves */
+    .decorative-element {
+      text-align: center;
+      font-size: 40px;
+      margin: 60px 0;
+      opacity: 0.6;
+      animation: rotate-gentle 20s linear infinite;
+    }
+
+    @keyframes rotate-gentle {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Cards Section */
+    .modules-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 50px 100px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+    }
+
+    .module-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      border: 3px solid transparent;
+      border-radius: 40px;
+      padding: 65px 55px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      animation: fadeInUp 1s ease both;
+      overflow: hidden;
+    }
+
+    .module-card:nth-child(1) {
+      animation-delay: 0.4s;
+      border-color: rgba(165, 214, 167, 0.5);
+    }
+
+    .module-card:nth-child(2) {
+      animation-delay: 0.6s;
+      border-color: rgba(255, 204, 128, 0.5);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 50%, #81c784 100%);
+      border-radius: 40px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-20px) rotate(-2deg);
+      box-shadow: 0 35px 80px rgba(0, 0, 0, 0.15);
+    }
+
+    .module-card:hover::before {
+      opacity: 0.75;
+    }
+
+    .card-corner {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 36px;
+      opacity: 0.2;
+    }
+
+    .module-icon {
+      font-size: 80px;
+      margin-bottom: 35px;
+      display: inline-block;
+      animation: wiggle 2s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .module-card:nth-child(2) .module-icon {
+      animation-delay: 1s;
+    }
+
+    .module-name {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      margin-bottom: 25px;
+      color: #4a4a4a;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .module-description {
+      font-size: 19px;
+      color: #6d6d6d;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .module-features {
+      list-style: none;
+      padding: 0;
+      margin: 40px 0 45px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .module-features li {
+      padding: 14px 24px;
+      color: #5d4037;
+      font-size: 15px;
+      font-weight: 600;
+      background: rgba(255, 249, 196, 0.6);
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 235, 59, 0.3);
+    }
+
+    .module-features li:hover {
+      background: rgba(255, 235, 59, 0.8);
+      transform: scale(1.08);
+      border-color: #ffd54f;
+    }
+
+    .module-features li::before {
+      content: "✨";
+      margin-right: 8px;
+    }
+
+    .module-button {
+      background: linear-gradient(135deg, #66bb6a 0%, #ff9800 100%);
+      color: white;
+      border: none;
+      padding: 22px 55px;
+      border-radius: 100px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin-top: auto;
+      font-family: 'Quicksand', sans-serif;
+      letter-spacing: 0.5px;
+      box-shadow: 0 15px 40px rgba(102, 187, 106, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 230, 201, 0.6), rgba(129, 199, 132, 0.4));
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+      pointer-events: none;
+    }
+
+    .module-button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .module-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 20px 50px rgba(102, 187, 106, 0.5);
+      background: linear-gradient(135deg, #81c784 0%, #aed581 100%);
+    }
+
+    .module-button span {
+      position: relative;
+      z-index: 1;
+    }
+    /* Footer */
+    .footer-landing {
+      text-align: center;
+      padding: 60px 50px;
+      color: #8d6e63;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .top-bar {
+        padding: 30px 30px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .hero-section {
+        padding: 0 30px;
+        margin: 60px auto 80px;
+      }
+
+      .landing-title {
+        font-size: 52px;
+      }
+
+      .landing-subtitle {
+        font-size: 20px;
+      }
+
+      .modules-section {
+        padding: 0 30px 80px;
+      }
+
+      .modules-grid {
+        gap: 35px;
+      }
+
+      .module-card {
+        padding: 50px 40px;
+      }
+
+      .module-name {
+        font-size: 36px;
+      }
+
+      .module-features {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .landing-title {
+        font-size: 42px;
+      }
+
+      .module-card {
+        padding: 40px 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="landing-container">
+    
+    <!-- Organic Blobs -->
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <div class="content-wrapper">
+      
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          <span id="statusText">System Online</span>
+        </div>
+
+        <div class="lang-selector">
+          <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="hero-icon">🌱</div>
+        <h1 class="landing-title" id="mainTitle">Krushi-Veda</h1>
+        <p class="landing-subtitle" id="mainSubtitle">An AI-Driven Intelligent irrigation system for Sustainable Farming </p>
+      </div>
+
+      <div class="decorative-element">🍃</div>
+
+      <!-- Modules Section -->
+      <div class="modules-section">
+        <div class="modules-grid">
+          
+          <!-- Module 1 -->
+          <a href="irrigation-dashboard.html" class="module-card">
+            <div class="card-corner">💧</div>
+            <div class="module-icon">💧</div>
+            <h2 class="module-name" id="module1Name">Irrigation Dashboard</h2>
+            <p class="module-description" id="module1Desc">
+              Real-time monitoring and intelligent water management
+            </p>
+            <ul class="module-features">
+              <li id="feature1_1">Live Sensor Data</li>
+              <li id="feature1_2">Auto Irrigation</li>
+              <li id="feature1_3">ML Predictions</li>
+              <li id="feature1_4">Weather Info</li>
+            </ul>
+            <button class="module-button" id="btn1"><span>Open Dashboard</span></button>
+          </a>
+
+          <!-- Module 2 -->
+          <a href="crop-intelligence.html" class="module-card">
+            <div class="card-corner">🌾</div>
+            <div class="module-icon">🌾</div>
+            <h2 class="module-name" id="module2Name">Crop Intelligence Hub</h2>
+            <p class="module-description" id="module2Desc">
+              Comprehensive crop management and recommendations
+            </p>
+            <ul class="module-features">
+              <li id="feature2_1">Soil Quality Analysis</li>
+              <li id="feature2_2">Fertilizer Recommender</li>
+              <li id="feature2_3"> Crop Management Guide </li>
+              <li id="feature2_4">AI Farming Assistant</li>
+            </ul>
+            <button class="module-button" id="btn2"><span>Explore Modules</span></button>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer-landing">
+        <p id="footerText">© 2026 Smart Farm • Kolhapur, Maharashtra</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        mainTitle: "Krushi-Veda",
+        mainSubtitle: "An AI-Driven Intelligent irrigation system for Sustainable Smart Farming",
+        statusText: "System Online",
+        module1Name: "Irrigation Dashboard",
+        module1Desc: "Real-time monitoring and intelligent water management",
+        feature1_1: "Live Sensor Data",
+        feature1_2: "Auto Irrigation",
+        feature1_3: "ML Predictions",
+        feature1_4: "Weather Info",
+        btn1: "Open Dashboard",
+        module2Name: "Crop Intelligence Hub",
+        module2Desc: "Comprehensive crop management and recommendations",
+        feature2_1: "Soil Quality Analysis",
+        feature2_2: "Fertilizer Recommender",
+        feature2_3: "Crop Management Guide",
+        feature2_4: "AI Farming Assistant",
+        btn2: "Explore Modules",
+        footerText: "Green-Guardians"
+      },
+      hi: {
+        mainTitle: "कृषिवेदा",
+        mainSubtitle: "एआई-संचालित कृषि समाधान",
+        statusText: "सिस्टम ऑनलाइन",
+        module1Name: "सिंचाई डैशबोर्ड",
+        module1Desc: "रियल-टाइम निगरानी और बुद्धिमान जल प्रबंधन",
+        feature1_1: "लाइव सेंसर डेटा",
+        feature1_2: "ऑटो सिंचाई",
+        feature1_3: "एमएल पूर्वानुमान",
+        feature1_4: "मौसम जानकारी",
+        btn1: "डैशबोर्ड खोलें",
+        module2Name: "फसल बुद्धिमत्ता केंद्र",
+        module2Desc: "व्यापक फसल प्रबंधन और सिफारिशें",
+        feature2_1: "मिट्टी गुणवत्ता विश्लेषण",
+        feature2_2: "उर्वरक सिफारिशकर्ता",
+        feature2_3: "पीक व्यवस्थापन मार्गदर्शनासाठी",
+        feature2_4: "एआई खेती सहायक",
+        btn2: "मॉड्यूल देखें",
+        footerText: "Green-Guardians"
+      },
+      mr: {
+        mainTitle: "कृषिवेद",
+        mainSubtitle: "एआय-चालित शेती उपाय",
+        statusText: "सिस्टम ऑनलाइन",
+        module1Name: "सिंचन डॅशबोर्ड",
+        module1Desc: "रिअल-टाइम निरीक्षण आणि बुद्धिमान पाणी व्यवस्थापन",
+        feature1_1: "लाइव्ह सेन्सर डेटा",
+        feature1_2: "ऑटो सिंचन",
+        feature1_3: "एमएल अंदाज",
+        feature1_4: "हवामान माहिती",
+        btn1: "डॅशबोर्ड उघडा",
+        module2Name: "पीक बुद्धिमत्ता केंद्र",
+        module2Desc: "सर्वसमावेशक पीक व्यवस्थापन आणि शिफारसी",
+        feature2_1: "माती गुणवत्ता विश्लेषण",
+        feature2_2: "खत शिफारसकर्ता",
+        feature2_3: "फसल उत्पादन एवं प्रबंध",
+        feature2_4: "एआय शेती सहाय्यक",
+        btn2: "मॉड्यूल्स पहा",
+        footerText: "Green-Guardians"
+      }
+    };
+
+    let currentLang = localStorage.getItem('landing_lang') || 'en';
+    document.getElementById('langSelect').value = currentLang;
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('landing_lang', lang);
+      updateText();
+    }
+
+    function updateText() {
+      const t = translations[currentLang];
+      document.getElementById('mainTitle').textContent = t.mainTitle;
+      document.getElementById('mainSubtitle').textContent = t.mainSubtitle;
+      document.getElementById('statusText').textContent = t.statusText;
+      document.getElementById('module1Name').textContent = t.module1Name;
+      document.getElementById('module1Desc').textContent = t.module1Desc;
+      document.getElementById('feature1_1').textContent = t.feature1_1;
+      document.getElementById('feature1_2').textContent = t.feature1_2;
+      document.getElementById('feature1_3').textContent = t.feature1_3;
+      document.getElementById('feature1_4').textContent = t.feature1_4;
+      document.getElementById('btn1').querySelector('span').textContent = t.btn1;
+      document.getElementById('module2Name').textContent = t.module2Name;
+      document.getElementById('module2Desc').textContent = t.module2Desc;
+      document.getElementById('feature2_1').textContent = t.feature2_1;
+      document.getElementById('feature2_2').textContent = t.feature2_2;
+      document.getElementById('feature2_3').textContent = t.feature2_3;
+      document.getElementById('feature2_4').textContent = t.feature2_4;
+      document.getElementById('btn2').querySelector('span').textContent = t.btn2;
+      document.getElementById('footerText').textContent = t.footerText;
+    }
+
+    updateText();
+
+    document.querySelectorAll('.module-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        this.style.transform = 'scale(0.97)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 100);
+      });
+    });
+  </script>
+
+</body>
+</html>

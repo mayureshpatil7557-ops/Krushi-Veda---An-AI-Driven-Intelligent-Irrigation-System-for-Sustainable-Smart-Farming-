@@ -1,0 +1,567 @@
+{
+  "region": "Kolhapur, Maharashtra",
+  "climate": "Tropical monsoon with high rainfall",
+  "dominant_soil": "Black soil (Regur), Red soil, Laterite",
+  "crops": [
+    {
+      "name": "Sugarcane",
+      "soil_type": ["Black", "Loam", "Clay"],
+      "ph_range": [6.5, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Annual",
+      "water_need": "Very High"
+    },
+    {
+      "name": "Rice (Paddy)",
+      "soil_type": ["Black", "Clay", "Loam"],
+      "ph_range": [5.5, 7.0],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "High"
+    },
+    {
+      "name": "Jowar (Sorghum)",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Bajra (Pearl Millet)",
+      "soil_type": ["Sandy", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Maize",
+      "soil_type": ["Black", "Loam", "Sandy"],
+      "ph_range": [5.8, 7.0],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Wheat",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Cotton",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 8.0],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Groundnut",
+      "soil_type": ["Sandy", "Loam", "Red"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Low",
+      "phosphorus": "High",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Soybean",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Sunflower",
+      "soil_type": ["Black", "Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "Medium",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Safflower",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Chickpea (Gram)",
+      "soil_type": ["Black", "Loam"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Pigeon Pea (Tur/Arhar)",
+      "soil_type": ["Black", "Loam", "Red"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Green Gram (Moong)",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Black Gram (Urad)",
+      "soil_type": ["Loam", "Clay"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Onion",
+      "soil_type": ["Loam", "Sandy", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Tomato",
+      "soil_type": ["Loam", "Black"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Chilli",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Brinjal (Eggplant)",
+      "soil_type": ["Loam", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Cabbage",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Cauliflower",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Potato",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [5.5, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Sweet Potato",
+      "soil_type": ["Sandy", "Loam"],
+      "ph_range": [5.5, 7.0],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Carrot",
+      "soil_type": ["Sandy", "Loam"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Radish",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Beetroot",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Lady Finger (Okra)",
+      "soil_type": ["Loam", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Bitter Gourd",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Bottle Gourd",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Ridge Gourd",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Cucumber",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Pumpkin",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Watermelon",
+      "soil_type": ["Sandy", "Loam"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Summer",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Muskmelon",
+      "soil_type": ["Sandy", "Loam"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Summer",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Papaya",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "High",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Banana",
+      "soil_type": ["Loam", "Clay", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Very High"
+    },
+    {
+      "name": "Mango",
+      "soil_type": ["Loam", "Red", "Black"],
+      "ph_range": [5.5, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "Low"
+    },
+    {
+      "name": "Guava",
+      "soil_type": ["Loam", "Sandy", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Low"
+    },
+    {
+      "name": "Pomegranate",
+      "soil_type": ["Loam", "Sandy", "Black"],
+      "ph_range": [6.5, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "All",
+      "water_need": "Low"
+    },
+    {
+      "name": "Custard Apple",
+      "soil_type": ["Loam", "Red", "Black"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Perennial",
+      "water_need": "Low"
+    },
+    {
+      "name": "Sweet Orange",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Lime",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Cashew",
+      "soil_type": ["Red", "Laterite", "Sandy"],
+      "ph_range": [5.5, 7.0],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "Low"
+    },
+    {
+      "name": "Coconut",
+      "soil_type": ["Loam", "Sandy", "Laterite"],
+      "ph_range": [5.5, 7.5],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "High"
+    },
+    {
+      "name": "Arecanut (Supari)",
+      "soil_type": ["Loam", "Laterite"],
+      "ph_range": [5.5, 7.0],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "High"
+    },
+    {
+      "name": "Black Pepper",
+      "soil_type": ["Loam", "Laterite"],
+      "ph_range": [5.5, 6.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Perennial",
+      "water_need": "High"
+    },
+    {
+      "name": "Turmeric",
+      "soil_type": ["Loam", "Clay", "Red"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "High"
+    },
+    {
+      "name": "Ginger",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "High",
+      "potassium": "High",
+      "season": "Kharif",
+      "water_need": "High"
+    },
+    {
+      "name": "Garlic",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "High",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Coriander",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.5, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Fenugreek (Methi)",
+      "soil_type": ["Loam", "Clay"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Rabi",
+      "water_need": "Low"
+    },
+    {
+      "name": "Spinach",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "High",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Rabi",
+      "water_need": "Medium"
+    },
+    {
+      "name": "Amaranth (Math/Tambdi Bhaji)",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Medium",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Cluster Bean (Gavar)",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "Cowpea (Chawli)",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.5],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Low",
+      "season": "Kharif",
+      "water_need": "Low"
+    },
+    {
+      "name": "French Bean",
+      "soil_type": ["Loam", "Sandy"],
+      "ph_range": [6.0, 7.0],
+      "nitrogen": "Low",
+      "phosphorus": "Medium",
+      "potassium": "Medium",
+      "season": "Rabi",
+      "water_need": "Medium"
+    }
+  ]
+}

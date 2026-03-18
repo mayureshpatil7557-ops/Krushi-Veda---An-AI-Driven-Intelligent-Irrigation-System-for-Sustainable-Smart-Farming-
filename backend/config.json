@@ -1,0 +1,8 @@
+{
+  "zones": {
+    "ichalkaranji": [16.6912, 74.4605],
+    "jaysingpur": [16.7764, 74.5564]
+  },
+  "lookahead_hours": 6,
+  "rain_threshold_mm": 2.0
+}

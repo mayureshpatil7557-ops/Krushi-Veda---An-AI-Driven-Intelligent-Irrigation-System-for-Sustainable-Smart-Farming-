@@ -1,0 +1,18 @@
+{
+  "zones": {
+    "ichalkaranji": {
+      "rain_mm": 0.0,
+      "rain_probability": 0,
+      "temp": 19.6,
+      "humidity": 82,
+      "last_updated": "2026-01-03 17:42:30"
+    },
+    "jaysingpur": {
+      "rain_mm": 0.0,
+      "rain_probability": 0,
+      "temp": 19.6,
+      "humidity": 82,
+      "last_updated": "2026-01-03 17:42:30"
+    }
+  }
+}

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Management Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin: 0 0 20px 0;
+            color: #333;
+            font-size: 24px;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+
+        .crop-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .crop-btn {
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .crop-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #4CAF50;
+        }
+
+        .crop-btn.active {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border-color: #4CAF50;
+        }
+
+        .crop-icon {
+            font-size: 32px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        #guideContent {
+            display: none;
+        }
+
+        .guide-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .guide-section h3 {
+            margin: 0 0 15px 0;
+            color: #2e7d32;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-box .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .info-box .value {
+            font-size: 20px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #4CAF50;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #4CAF50;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #4CAF50;
+        }
+
+        .timeline-item h4 {
+            margin: 0 0 10px 0;
+            color: #2e7d32;
+            font-size: 16px;
+        }
+
+        .timeline-item p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .warning-box h4 {
+            margin: 0 0 10px 0;
+            color: #856404;
+        }
+
+        .warning-box ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .warning-box li {
+            color: #856404;
+            margin: 5px 0;
+        }
+
+        .btn-reset {
+            background: #f44336;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-reset:hover {
+            background: #d32f2f;
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 25px;
+            padding: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .language-switcher button {
+            background: transparent;
+            border: 2px solid transparent;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .language-switcher button:hover {
+            background: #f0f0f0;
+        }
+
+        .language-switcher button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .crop-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-switcher {
+                top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Language Switcher -->
+        <div class="language-switcher">
+            <button onclick="changeLanguage('en')" class="active" id="lang-en">English</button>
+            <button onclick="changeLanguage('mr')" id="lang-mr">मराठी</button>
+            <button onclick="changeLanguage('hi')" id="lang-hi">हिंदी</button>
+        </div>
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="logo">📚</div>
+                <div>
+                    <div class="title" data-translate="title">Crop Management Guide</div>
+                    <div class="subtitle" data-translate="subtitle">Complete cultivation guide for Kolhapur crops</div>
+                </div>
+            </div>
+            <div class="actions">
+                <a href="crop-intelligence.html" class="btn" style="text-decoration:none; margin-right: 10px;" data-translate="backBtn">⬅ Back</a>
+                <a href="index.html" class="btn" style="text-decoration:none;" data-translate="homeBtn">🏠 Home</a>
+            </div>
+        </header>
+
+        <main class="main-container">
+
+            <!-- CROP SELECTION -->
+            <div class="card">
+                <h2 data-translate="selectCrop">📝 Step 1: Select Your Crop</h2>
+                
+                <div class="crop-selector" id="cropSelector">
+                    <!-- Will be populated dynamically -->
+                </div>
+            </div>
+
+            <!-- CROP GUIDE CONTENT -->
+            <div id="guideContent">
+                
+                <!-- Overview -->
+                <div class="card">
+                    <h2 id="cropTitle">🌾 <span data-translate="cropOverview">Crop Overview</span></h2>
+                    <div id="overviewContent"></div>
+                </div>
+
+                <!-- Water Requirements -->
+                <div class="card">
+                    <div class="guide-section">
+                        <h3>💧 <span data-translate="waterReq">Water Requirements</span></h3>
+                        <div id="waterContent"></div>
+                    </div>
+                </div>
+
+                <!-- Fertilizer Schedule -->
+                <div class="card">
+                    <div class="guide-section">
+                        <h3>🧬 <span data-translate="fertSchedule">Fertilizer Schedule</span></h3>
+                        <div id="fertilizerContent"></div>
+                    </div>
+                </div>
+
+                <!-- Growth Stages -->
+                <div class="card">
+                    <div class="guide-section">
+                        <h3>📈 <span data-translate="growthStages">Growth Stages & Timeline</span></h3>
+                        <div id="growthContent"></div>
+                    </div>
+                </div>
+
+                <!-- Common Problems -->
+                <div class="card">
+                    <div class="guide-section">
+                        <h3>⚠️ <span data-translate="commonProblems">Common Problems & Solutions</span></h3>
+                        <div id="problemsContent"></div>
+                    </div>
+                </div>
+
+                <button class="btn-reset" onclick="resetSelection()">
+                    🔄 <span data-translate="selectDifferent">Select Different Crop</span>
+                </button>
+
+            </div>
+
+        </main>
+
+        <footer class="footer">
+            <div data-translate="footer">© Smart Farm • Crop Management Module</div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Translation dictionary
+        const translations = {
+            en: {
+                title: "Crop Management Guide",
+                subtitle: "Complete cultivation guide for Kolhapur crops",
+                backBtn: "⬅ Back",
+                homeBtn: "🏠 Home",
+                selectCrop: "📝 Step 1: Select Your Crop",
+                cropOverview: "Crop Overview",
+                waterReq: "Water Requirements",
+                fertSchedule: "Fertilizer Schedule",
+                growthStages: "Growth Stages & Timeline",
+                commonProblems: "Common Problems & Solutions",
+                selectDifferent: "Select Different Crop",
+                footer: "Green Guardians ",
+                season: "Season",
+                duration: "Duration",
+                soilType: "Soil Type",
+                yieldPerAcre: "Yield (per acre)",
+                totalWater: "Total Water Need",
+                criticalStages: "Critical Stages",
+                irrigationFreq: "Irrigation Frequency",
+                tip: "Tip",
+                fertilizers: "Fertilizers",
+                quantity: "Quantity",
+                application: "Application",
+                care: "Care",
+                symptoms: "Symptoms",
+                solution: "Solution",
+                failedToLoad: "Failed to load crop guide",
+                failedToConnect: "Failed to connect to server",
+                // Crop names
+                sugarcane: "Sugarcane",
+                rice: "Rice",
+                cotton: "Cotton",
+                onion: "Onion",
+                tomato: "Tomato",
+                chilli: "Chilli",
+                soybean: "Soybean",
+                groundnut: "Groundnut"
+            },
+            mr: {
+                title: "पीक व्यवस्थापन मार्गदर्शक",
+                subtitle: "कोल्हापूर पिकांसाठी संपूर्ण लागवड मार्गदर्शक",
+                backBtn: "⬅ मागे",
+                homeBtn: "🏠 मुख्यपृष्ठ",
+                selectCrop: "📝 पायरी 1: तुमचे पीक निवडा",
+                cropOverview: "पीक आढावा",
+                waterReq: "पाणी आवश्यकता",
+                fertSchedule: "खत वेळापत्रक",
+                growthStages: "वाढीचे टप्पे आणि कालमर्यादा",
+                commonProblems: "सामान्य समस्या आणि उपाय",
+                selectDifferent: "वेगळे पीक निवडा",
+                footer: "ग्रीन गार्डियन्स",
+                season: "हंगाम",
+                duration: "कालावधी",
+                soilType: "मातीचा प्रकार",
+                yieldPerAcre: "उत्पादन (प्रति एकर)",
+                totalWater: "एकूण पाणी गरज",
+                criticalStages: "गंभीर टप्पे",
+                irrigationFreq: "पाणी देण्याची वारंवारता",
+                tip: "सूचना",
+                fertilizers: "खते",
+                quantity: "प्रमाण",
+                application: "वापर",
+                care: "काळजी",
+                symptoms: "लक्षणे",
+                solution: "उपाय",
+                failedToLoad: "पीक मार्गदर्शक लोड करण्यात अयशस्वी",
+                failedToConnect: "सर्व्हरशी कनेक्ट करण्यात अयशस्वी",
+                // Crop names in Marathi
+                sugarcane: "ऊस",
+                rice: "तांदूळ",
+                cotton: "कापूस",
+                onion: "कांदा",
+                tomato: "टोमॅटो",
+                chilli: "मिरची",
+                soybean: "सोयाबीन",
+                groundnut: "भुईमूग"
+            },
+            hi: {
+                title: "फसल प्रबंधन गाइड",
+                subtitle: "कोल्हापुर फसलों के लिए संपूर्ण खेती गाइड",
+                backBtn: "⬅ वापस",
+                homeBtn: "🏠 होम",
+                selectCrop: "📝 चरण 1: अपनी फसल चुनें",
+                cropOverview: "फसल अवलोकन",
+                waterReq: "पानी की आवश्यकताएं",
+                fertSchedule: "उर्वरक अनुसूची",
+                growthStages: "विकास चरण और समयरेखा",
+                commonProblems: "सामान्य समस्याएं और समाधान",
+                selectDifferent: "अलग फसल चुनें",
+                footer: "हरित संरक्षक",
+                season: "मौसम",
+                duration: "अवधि",
+                soilType: "मिट्टी का प्रकार",
+                yieldPerAcre: "उपज (प्रति एकड़)",
+                totalWater: "कुल पानी की जरूरत",
+                criticalStages: "महत्वपूर्ण चरण",
+                irrigationFreq: "सिंचाई आवृत्ति",
+                tip: "सुझाव",
+                fertilizers: "उर्वरक",
+                quantity: "मात्रा",
+                application: "उपयोग",
+                care: "देखभाल",
+                symptoms: "लक्षण",
+                solution: "समाधान",
+                failedToLoad: "फसल गाइड लोड करने में विफल",
+                failedToConnect: "सर्वर से कनेक्ट करने में विफल",
+                // Crop names in Hindi
+                sugarcane: "गन्ना",
+                rice: "धान",
+                cotton: "कपास",
+                onion: "प्याज",
+                tomato: "टमाटर",
+                chilli: "मिर्च",
+                soybean: "सोयाबीन",
+                groundnut: "मूंगफली"
+            }
+        };
+
+        // MULTILINGUAL CROP GUIDE DATA
+        const cropGuideData = {
+            sugarcane: {
+                en: {
+                    name: "Sugarcane",
+                    icon: "🌾",
+                    season: "Year-round (Feb-Mar planting)",
+                    duration: "12-18 months",
+                    soil_type: "Deep, well-drained loamy soil",
+                    yield: "35-45 tons",
+                    water: {
+                        total: "2000-2500 mm",
+                        critical_stages: "Germination, Tillering, Grand Growth",
+                        frequency: "Every 7-10 days in summer",
+                        tip: "Drip irrigation can save up to 40% water while improving yield"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "At Planting",
+                            fertilizers: "FYM/Compost",
+                            quantity: "10 tons/acre",
+                            method: "Mix in soil before planting"
+                        },
+                        {
+                            stage: "30 Days After Planting",
+                            fertilizers: "Nitrogen (Urea)",
+                            quantity: "40 kg/acre",
+                            method: "Side dressing near base"
+                        },
+                        {
+                            stage: "60 Days",
+                            fertilizers: "NPK (12:32:16)",
+                            quantity: "50 kg/acre",
+                            method: "Apply and irrigate"
+                        },
+                        {
+                            stage: "120 Days",
+                            fertilizers: "Potash",
+                            quantity: "25 kg/acre",
+                            method: "Top dressing"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "Germination",
+                            duration: "25-30 days",
+                            description: "Shoots emerge from setts",
+                            care: "Maintain moisture, weed control"
+                        },
+                        {
+                            stage: "Tillering",
+                            duration: "40-90 days",
+                            description: "Multiple shoots develop",
+                            care: "First fertilizer dose, earthing up"
+                        },
+                        {
+                            stage: "Grand Growth",
+                            duration: "90-270 days",
+                            description: "Maximum vegetative growth",
+                            care: "Regular irrigation, pest monitoring"
+                        },
+                        {
+                            stage: "Maturity",
+                            duration: "270-365 days",
+                            description: "Sugar accumulation in canes",
+                            care: "Reduce nitrogen, stop irrigation 15 days before harvest"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "Red Rot",
+                            symptoms: "Reddish discoloration inside stem, withering of leaves",
+                            solution: "Use resistant varieties, treat setts with fungicide, crop rotation"
+                        },
+                        {
+                            name: "Early Shoot Borer",
+                            symptoms: "Dead hearts in young plants, shot holes in leaves",
+                            solution: "Remove and destroy affected tillers, apply phorate granules"
+                        },
+                        {
+                            name: "Whip Smut",
+                            symptoms: "Whip-like structure from growing point, stunted growth",
+                            solution: "Rogue out diseased plants, use disease-free setts"
+                        }
+                    ]
+                },
+                mr: {
+                    name: "ऊस",
+                    icon: "🌾",
+                    season: "वर्षभर (फेब्रुवारी-मार्च लागवड)",
+                    duration: "१२-१८ महिने",
+                    soil_type: "खोल, चांगली निचरा असलेली दुमट माती",
+                    yield: "३५-४५ टन",
+                    water: {
+                        total: "२०००-२५०० मिमी",
+                        critical_stages: "अंकुरण, कोंब फुटणे, मुख्य वाढ",
+                        frequency: "उन्हाळ्यात दर ७-१० दिवसांनी",
+                        tip: "ठिबक सिंचनामुळे ४०% पाणी वाचू शकते आणि उत्पादन वाढते"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "लागवडीच्या वेळी",
+                            fertilizers: "शेणखत/कंपोस्ट",
+                            quantity: "१० टन/एकर",
+                            method: "लागवडीपूर्वी मातीत मिसळा"
+                        },
+                        {
+                            stage: "लागवडीनंतर ३० दिवस",
+                            fertilizers: "नत्र (युरिया)",
+                            quantity: "४० किलो/एकर",
+                            method: "मुळाजवळ बाजूला पसरवा"
+                        },
+                        {
+                            stage: "६० दिवस",
+                            fertilizers: "NPK (१२:३२:१६)",
+                            quantity: "५० किलो/एकर",
+                            method: "घालून पाणी द्या"
+                        },
+                        {
+                            stage: "१२० दिवस",
+                            fertilizers: "पालाश",
+                            quantity: "२५ किलो/एकर",
+                            method: "वरून पसरवा"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "अंकुरण",
+                            duration: "२५-३० दिवस",
+                            description: "कोंबातून रोपे बाहेर येतात",
+                            care: "ओलावा राखा, तण नियंत्रण"
+                        },
+                        {
+                            stage: "कोंब फुटणे",
+                            duration: "४०-९० दिवस",
+                            description: "अनेक कोंब विकसित होतात",
+                            care: "पहिला खताचा डोस, मातीचढवणे"
+                        },
+                        {
+                            stage: "मुख्य वाढ",
+                            duration: "९०-२७० दिवस",
+                            description: "जास्तीत जास्त वनस्पति वाढ",
+                            care: "नियमित पाणी, किडींवर लक्ष"
+                        },
+                        {
+                            stage: "परिपक्वता",
+                            duration: "२७०-३६५ दिवस",
+                            description: "ऊसमध्ये साखर जमा होणे",
+                            care: "नत्र कमी करा, कापणीच्या १५ दिवस आधी पाणी बंद करा"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "लाल सडणे",
+                            symptoms: "देठात लाल रंग, पाने वाळणे",
+                            solution: "प्रतिरोधक जाती वापरा, बुरशीनाशकाने उपचार, पीक आलटून पालट"
+                        },
+                        {
+                            name: "लवकर कोंब पोखरणारा किडा",
+                            symptoms: "तरुण रोपांमध्ये मृत केंद्र, पानांवर छिद्रे",
+                            solution: "प्रभावित कोंब काढा, फोरेट कणिका वापरा"
+                        },
+                        {
+                            stage: "व्हिप स्मट",
+                            symptoms: "वाढीच्या बिंदूतून चाबकासारखी रचना, वाढ खुंटणे",
+                            solution: "रोगग्रस्त झाडे काढा, रोगमुक्त कोंब वापरा"
+                        }
+                    ]
+                },
+                hi: {
+                    name: "गन्ना",
+                    icon: "🌾",
+                    season: "पूरे साल (फरवरी-मार्च रोपण)",
+                    duration: "१२-१८ महीने",
+                    soil_type: "गहरी, अच्छी जल निकासी वाली दोमट मिट्टी",
+                    yield: "३५-४५ टन",
+                    water: {
+                        total: "२०००-२५०० मिमी",
+                        critical_stages: "अंकुरण, कल्ले फूटना, मुख्य वृद्धि",
+                        frequency: "गर्मियों में हर ७-१० दिन",
+                        tip: "ड्रिप सिंचाई से ४०% पानी बचाया जा सकता है और उपज बढ़ती है"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "रोपण के समय",
+                            fertilizers: "गोबर की खाद/कंपोस्ट",
+                            quantity: "१० टन/एकड़",
+                            method: "रोपण से पहले मिट्टी में मिलाएं"
+                        },
+                        {
+                            stage: "रोपण के ३० दिन बाद",
+                            fertilizers: "नाइट्रोजन (यूरिया)",
+                            quantity: "४० किलो/एकड़",
+                            method: "आधार के पास बगल में डालें"
+                        },
+                        {
+                            stage: "६० दिन",
+                            fertilizers: "NPK (१२:३२:१६)",
+                            quantity: "५० किलो/एकड़",
+                            method: "डालें और सिंचाई करें"
+                        },
+                        {
+                            stage: "१२० दिन",
+                            fertilizers: "पोटाश",
+                            quantity: "२५ किलो/एकड़",
+                            method: "ऊपर से डालें"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "अंकुरण",
+                            duration: "२५-३० दिन",
+                            description: "सेट्स से अंकुर निकलते हैं",
+                            care: "नमी बनाए रखें, खरपतवार नियंत्रण"
+                        },
+                        {
+                            stage: "कल्ले फूटना",
+                            duration: "४०-९० दिन",
+                            description: "कई अंकुर विकसित होते हैं",
+                            care: "पहली खाद की खुराक, मिट्टी चढ़ाना"
+                        },
+                        {
+                            stage: "मुख्य वृद्धि",
+                            duration: "९०-२७० दिन",
+                            description: "अधिकतम वनस्पति वृद्धि",
+                            care: "नियमित सिंचाई, कीट निगरानी"
+                        },
+                        {
+                            stage: "परिपक्वता",
+                            duration: "२७०-३६५ दिन",
+                            description: "गन्नों में चीनी का संचय",
+                            care: "नाइट्रोजन कम करें, कटाई से १५ दिन पहले सिंचाई बंद करें"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "लाल सड़न",
+                            symptoms: "तने के अंदर लाल रंग, पत्तियों का मुरझाना",
+                            solution: "प्रतिरोधी किस्मों का उपयोग करें, फफूंदनाशी से उपचार करें, फसल चक्र"
+                        },
+                        {
+                            name: "प्रारंभिक शूट बेधक",
+                            symptoms: "युवा पौधों में मृत हृदय, पत्तियों में छेद",
+                            solution: "प्रभावित कल्लों को हटाएं और नष्ट करें, फोरेट दाने डालें"
+                        },
+                        {
+                            name: "व्हिप स्मट",
+                            symptoms: "वृद्धि बिंदु से चाबुक जैसी संरचना, वृद्धि रुकना",
+                            solution: "रोगग्रस्त पौधों को निकालें, रोग मुक्त सेट्स का उपयोग करें"
+                        }
+                    ]
+                }
+            },
+            // Add other crops here following the same structure
+            rice: {
+                en: {
+                    name: "Rice",
+                    icon: "🌾",
+                    season: "Kharif (June-July)",
+                    duration: "4-6 months",
+                    soil_type: "Clay loam with good water retention",
+                    yield: "25-30 quintals",
+                    water: {
+                        total: "1200-1500 mm",
+                        critical_stages: "Tillering, Flowering, Grain filling",
+                        frequency: "Keep 2-3 inches standing water",
+                        tip: "Alternate wetting and drying can save 25-30% water"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "Basal Application",
+                            fertilizers: "DAP + Potash",
+                            quantity: "50 kg DAP + 25 kg Potash/acre",
+                            method: "Apply before transplanting"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "Seedling",
+                            duration: "0-25 days",
+                            description: "Nursery phase",
+                            care: "Keep soil moist, protect from birds"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "Blast Disease",
+                            symptoms: "Diamond-shaped lesions on leaves",
+                            solution: "Use resistant varieties, apply tricyclazole"
+                        }
+                    ]
+                },
+                mr: {
+                    name: "तांदूळ",
+                    icon: "🌾",
+                    season: "खरीप (जून-जुलै)",
+                    duration: "४-६ महिने",
+                    soil_type: "चांगली पाणी धारणा क्षमता असलेली चिकणमाती",
+                    yield: "२५-३० क्विंटल",
+                    water: {
+                        total: "१२००-१५०० मिमी",
+                        critical_stages: "कोंब फुटणे, फुलणे, दाणे भरणे",
+                        frequency: "२-३ इंच उभे पाणी ठेवा",
+                        tip: "आलटून पालटून ओले-कोरडे केल्याने २५-३०% पाणी वाचते"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "मूळ वापर",
+                            fertilizers: "डीएपी + पालाश",
+                            quantity: "५० किलो डीएपी + २५ किलो पालाश/एकर",
+                            method: "रोपण करण्यापूर्वी घाला"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "रोप",
+                            duration: "०-२५ दिवस",
+                            description: "पाडवी अवस्था",
+                            care: "माती ओली ठेवा, पक्ष्यांपासून संरक्षण करा"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "ब्लास्ट रोग",
+                            symptoms: "पानांवर हिर्‍याच्या आकाराचे डाग",
+                            solution: "प्रतिरोधक जाती वापरा, ट्रायसायक्लाझोल वापरा"
+                        }
+                    ]
+                },
+                hi: {
+                    name: "धान",
+                    icon: "🌾",
+                    season: "खरीफ (जून-जुलाई)",
+                    duration: "४-६ महीने",
+                    soil_type: "अच्छी जल धारण क्षमता वाली चिकनी दोमट मिट्टी",
+                    yield: "२५-३० क्विंटल",
+                    water: {
+                        total: "१२००-१५०० मिमी",
+                        critical_stages: "कल्ले फूटना, फूल आना, दाने भरना",
+                        frequency: "२-३ इंच खड़ा पानी रखें",
+                        tip: "बारी-बारी से गीला-सूखा करने से २५-३०% पानी बचता है"
+                    },
+                    fertilizer_schedule: [
+                        {
+                            stage: "बेसल अनुप्रयोग",
+                            fertilizers: "DAP + पोटाश",
+                            quantity: "५० किलो DAP + २५ किलो पोटाश/एकड़",
+                            method: "रोपण से पहले डालें"
+                        }
+                    ],
+                    growth_stages: [
+                        {
+                            stage: "पौध",
+                            duration: "०-२५ दिन",
+                            description: "नर्सरी चरण",
+                            care: "मिट्टी को नम रखें, पक्षियों से बचाएं"
+                        }
+                    ],
+                    problems: [
+                        {
+                            name: "ब्लास्ट रोग",
+                            symptoms: "पत्तियों पर हीरे के आकार के धब्बे",
+                            solution: "प्रतिरोधी किस्में उपयोग करें, ट्राइसाइक्लाजोल डालें"
+                        }
+                    ]
+                }
+            }
+            // Add more crops (cotton, onion, tomato, chilli, soybean, groundnut) following the same pattern
+        };
+
+        let currentLanguage = 'en';
+        let currentGuide = null;
+        let currentCropId = null;
+
+        // Crops with multilingual names
+        const crops = [
+            { id: 'sugarcane', icon: '🌾' },
+            { id: 'rice', icon: '🌾' },
+            { id: 'cotton', icon: '☁️' },
+            { id: 'onion', icon: '🧅' },
+            { id: 'tomato', icon: '🍅' },
+            { id: 'chilli', icon: '🌶️' },
+            { id: 'soybean', icon: '🫘' },
+            { id: 'groundnut', icon: '🥜' }
+        ];
+
+        // Change language function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update active button
+            document.querySelectorAll('.language-switcher button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    const text = element.textContent;
+                    const emojiMatch = text.match(/^[\u{1F300}-\u{1F9FF}⬅🏠📝💧🧬📈⚠️🔄]/u);
+                    const emoji = emojiMatch ? emojiMatch[0] + ' ' : '';
+                    element.textContent = emoji + translations[lang][key].replace(/^[\u{1F300}-\u{1F9FF}⬅🏠📝💧🧬📈⚠️🔄]\s*/u, '');
+                }
+            });
+
+            // Re-render crop buttons with translated names
+            renderCropButtons();
+
+            // Re-render guide if one is displayed
+            if (currentCropId && cropGuideData[currentCropId]) {
+                displayGuide(cropGuideData[currentCropId][currentLanguage], currentCropId);
+            }
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Render crop buttons with translated names
+        function renderCropButtons() {
+            const selector = document.getElementById('cropSelector');
+            selector.innerHTML = crops.map(crop => `
+                <div class="crop-btn ${currentCropId === crop.id ? 'active' : ''}" onclick="selectCrop('${crop.id}')">
+                    <span class="crop-icon">${crop.icon}</span>
+                    ${t(crop.id)}
+                </div>
+            `).join('');
+        }
+
+        // Select crop and load guide
+        async function selectCrop(cropId) {
+            currentCropId = cropId;
+            
+            // Highlight selected
+            renderCropButtons();
+
+            // Show loading
+            document.getElementById('guideContent').style.display = 'block';
+            document.getElementById('guideContent').scrollIntoView({ behavior: 'smooth' });
+
+            // Check if we have local multilingual data
+            if (cropGuideData[cropId] && cropGuideData[cropId][currentLanguage]) {
+                // Use local multilingual data
+                currentGuide = cropGuideData[cropId][currentLanguage];
+                displayGuide(currentGuide, cropId);
+            } else {
+                // Fallback: Fetch from backend (English only)
+                try {
+                    const response = await fetch(`/api/crop-guide/${cropId}?lang=${currentLanguage}`);
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        currentGuide = data.guide;
+                        displayGuide(data.guide, cropId);
+                    } else {
+                        alert(t('failedToLoad'));
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert(t('failedToConnect'));
+                }
+            }
+        }
+
+        // Get translation helper
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        // Display crop guide with translated content
+        function displayGuide(guide, cropId) {
+            // Title with translated crop name
+            const cropName = t(cropId);
+            
+            document.getElementById('cropTitle').innerHTML = `${guide.icon} ${cropName}`;
+
+            // Overview
+            document.getElementById('overviewContent').innerHTML = `
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="label">${t('season')}</div>
+                        <div class="value">${guide.season}</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="label">${t('duration')}</div>
+                        <div class="value">${guide.duration}</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="label">${t('soilType')}</div>
+                        <div class="value">${guide.soil_type}</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="label">${t('yieldPerAcre')}</div>
+                        <div class="value">${guide.yield}</div>
+                    </div>
+                </div>
+            `;
+
+            // Water Requirements
+            document.getElementById('waterContent').innerHTML = `
+                <div class="info-grid">
+                    <div class="info-box">
+                        <div class="label">${t('totalWater')}</div>
+                        <div class="value">${guide.water.total}</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="label">${t('criticalStages')}</div>
+                        <div class="value">${guide.water.critical_stages}</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="label">${t('irrigationFreq')}</div>
+                        <div class="value">${guide.water.frequency}</div>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; color: #555;">
+                    <strong>💡 ${t('tip')}:</strong> ${guide.water.tip}
+                </p>
+            `;
+
+            // Fertilizer Schedule
+            document.getElementById('fertilizerContent').innerHTML = `
+                <div class="timeline">
+                    ${guide.fertilizer_schedule.map(item => `
+                        <div class="timeline-item">
+                            <h4>${item.stage}</h4>
+                            <p><strong>${t('fertilizers')}:</strong> ${item.fertilizers}</p>
+                            <p><strong>${t('quantity')}:</strong> ${item.quantity}</p>
+                            <p><strong>${t('application')}:</strong> ${item.method}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Growth Stages
+            document.getElementById('growthContent').innerHTML = `
+                <div class="timeline">
+                    ${guide.growth_stages.map(stage => `
+                        <div class="timeline-item">
+                            <h4>${stage.stage} (${stage.duration})</h4>
+                            <p>${stage.description}</p>
+                            <p><strong>${t('care')}:</strong> ${stage.care}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Common Problems
+            document.getElementById('problemsContent').innerHTML = `
+                ${guide.problems.map(problem => `
+                    <div class="warning-box">
+                        <h4>🐛 ${problem.name}</h4>
+                        <p><strong>${t('symptoms')}:</strong> ${problem.symptoms}</p>
+                        <p><strong>${t('solution')}:</strong> ${problem.solution}</p>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function resetSelection() {
+            document.getElementById('guideContent').style.display = 'none';
+            currentGuide = null;
+            currentCropId = null;
+            renderCropButtons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load saved language preference
+            const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
+            changeLanguage(savedLanguage);
+            
+            renderCropButtons();
+        });
+    </script>
+</body>
+</html>
